@@ -241,6 +241,16 @@ class AutocompleteEditor {
     
     updateStats() {
         document.getElementById('vocabSize').textContent = this.model.getVocabularySize();
+        
+        // Update embedding info if available
+        const embInfo = this.model.getEmbeddingInfo();
+        if (embInfo.totalEmbeddings > 0) {
+            console.log('📊 Embedding Statistics:');
+            console.log(`   - Vector Dimension: ${embInfo.embeddingDim}`);
+            console.log(`   - Total Embeddings: ${embInfo.totalEmbeddings}`);
+            console.log(`   - Semantic Clusters: ${embInfo.clusters}`);
+            console.log(`   - Documents Processed: ${embInfo.totalDocuments}`);
+        }
     }
     
     getIconForType(type) {
