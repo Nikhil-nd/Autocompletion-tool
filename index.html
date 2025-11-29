@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Autocompletion Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI-Powered Code Editor</h1>
+        <p class="subtitle">Type code and get intelligent suggestions powered by ML</p>
+        
+        <div class="editor-wrapper">
+            <div class="editor-container">
+                <textarea 
+                    id="codeEditor" 
+                    placeholder="Start typing code here... (Try: function, class, const, import, etc.)"
+                    spellcheck="false"
+                ></textarea>
+                <div id="suggestions" class="suggestions-popup"></div>
+            </div>
+            
+            <div class="info-panel">
+                <h3>Model Information</h3>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="label">Algorithm:</span>
+                        <span class="value">N-gram + Neural Completion</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Vocabulary Size:</span>
+                        <span class="value" id="vocabSize">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Suggestions:</span>
+                        <span class="value" id="suggestionCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Context Window:</span>
+                        <span class="value">3 tokens</span>
+                    </div>
+                </div>
+                
+                <div class="shortcuts">
+                    <h4>Keyboard Shortcuts</h4>
+                    <ul>
+                        <li><kbd>Tab</kbd> - Accept suggestion</li>
+                        <li><kbd>↓</kbd> / <kbd>↑</kbd> - Navigate suggestions</li>
+                        <li><kbd>Esc</kbd> - Close suggestions</li>
+                        <li><kbd>Ctrl+Space</kbd> - Trigger suggestions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="training-panel">
+            <h3>🎓 Model Training</h3>
+            <p>Train the model on your custom code samples:</p>
+            <textarea 
+                id="trainingData" 
+                placeholder="Paste code samples here to improve suggestions..."
+                rows="5"
+            ></textarea>
+            <button id="trainBtn" class="train-btn">Train Model</button>
+            <div id="trainingStatus" class="training-status"></div>
+        </div>
+    </div>
+    
+    <script src="ml-model.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
